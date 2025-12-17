@@ -1,4 +1,4 @@
-import { mongoose, Schema } from 'mongoose';
+import { Schema, model } from 'mongoose';
 import { noteTypes } from '../constants/notes.js';
 
 const noteSchema = new Schema(
@@ -13,15 +13,17 @@ const noteSchema = new Schema(
       required: false,
       default: '',
     },
-    tags: {
-      type: noteTypes,
+    tag: {
+      type: String,
+      enum: noteTypes,
       required: false,
       default: 'Todo',
     },
   },
   {
     timestamps: true,
+    versionKey: false,
   },
 );
 
-export const NoteCollection = mongoose.model('Note', noteSchema);
+export const NoteCollection = model('Note', noteSchema);

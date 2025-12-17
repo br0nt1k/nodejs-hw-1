@@ -1,13 +1,13 @@
 import { Router } from 'express';
 import {
-  getAllNotesController,
-  getNoteByIdController,
+  getAllNotes,
+  getNoteById,
 } from '../controllers/notesController.js';
 
 const notesRouter = Router();
 
-notesRouter.get('/', getAllNotesController);
+notesRouter.get('/notes', getAllNotes); 
 
-notesRouter.get('/:noteId', getNoteByIdController);
+notesRouter.get('/notes/:noteId', getNoteById);
 
 export default notesRouter;
